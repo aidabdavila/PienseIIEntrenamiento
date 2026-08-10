@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan PIENSE II — 3 Semanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2340;
+    --blue: #2e4a8e;
+    --sky: #4a90d9;
+    --mint: #3dbf9a;
+    --gold: #f0a500;
+    --rose: #e05c7a;
+    --cream: #fdf8f0;
+    --light: #f0f4ff;
+    --gray: #6b7280;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(74,144,217,.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(61,191,154,.15) 0%, transparent 50%);
+  }
+  header .tag {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    font-size: 16px;
+    color: rgba(255,255,255,.7);
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-bar {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+  }
+  .nav-pill:hover { color: var(--blue); }
+  .nav-pill.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+  /* ── SECTION HEADER ── */
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    margin-top: 8px;
+  }
+  .week-badge {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+  }
+  .w1 .week-badge { background: var(--blue); }
+  .w2 .week-badge { background: var(--rose); }
+  .w3 .week-badge { background: var(--mint); color: var(--navy); }
+  .week-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .week-header p { font-size: 14px; color: var(--gray); }
+
+  /* ── CARD ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    border: 1px solid #e8ecf5;
+    box-shadow: 0 2px 12px rgba(30,50,100,.05);
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .badge-days {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .blue-badge { background: #dce8fb; color: var(--blue); }
+  .rose-badge { background: #fde8ee; color: var(--rose); }
+  .mint-badge { background: #d8f5ed; color: #1a7a5e; }
+  .gold-badge { background: #fef3d8; color: #7a5500; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 20px 0 10px;
+  }
+
+  /* ── EXPLANATION BOX ── */
+  .explain-box {
+    background: var(--light);
+    border-left: 4px solid var(--sky);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .explain-box strong { color: var(--blue); }
+
+  /* ── EXERCISE ── */
+  .exercise {
+    background: #fafbff;
+    border: 1px solid #e0e7f5;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 12px 0;
+  }
+  .exercise .question {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--navy);
+  }
+  .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e0e7f5;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+    background: white;
+    text-align: left;
+    font-family: inherit;
+    color: var(--navy);
+    width: 100%;
+  }
+  .option:hover { border-color: var(--sky); background: #f0f6ff; }
+  .option.correct { background: #e6f9f2; border-color: var(--mint); color: #1a6b4a; }
+  .option.wrong { background: #fef0f3; border-color: var(--rose); color: #8b1a2e; }
+  .option .letter {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #e8ecf5;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .option.correct .letter { background: var(--mint); color: white; }
+  .option.wrong .letter { background: var(--rose); color: white; }
+
+  .answer-reveal {
+    display: none;
+    background: #e6f9f2;
+    border: 1px solid var(--mint);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1a5e3a;
+    margin-top: 8px;
+  }
+  .answer-reveal.show { display: block; }
+  .answer-reveal strong { color: var(--mint); }
+
+  .show-btn {
+    font-size: 12px;
+    color: var(--sky);
+    background: none;
+    border: 1px solid var(--sky);
+    border-radius: 20px;
+    padding: 4px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 4px;
+    transition: all .15s;
+  }
+  .show-btn:hover { background: var(--sky); color: white; }
+
+  /* ── FORMULA TABLE ── */
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .formula-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .formula-table th:first-child { border-radius: 8px 0 0 0; }
+  .formula-table th:last-child { border-radius: 0 8px 0 0; }
+  .formula-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e8ecf5;
+    font-family: monospace;
+  }
+  .formula-table tr:nth-child(even) td { background: var(--light); }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    display: flex;
+    gap: 12px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .tip-box .tip-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin: 10px 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f2f8;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li input[type=checkbox] {
+    width: 16px; height: 16px;
+    margin-top: 2px;
+    accent-color: var(--mint);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .checklist li label { cursor: pointer; }
+  .checklist li.checked label { text-decoration: line-through; color: var(--gray); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-card {
+    background: var(--navy);
+    color: white;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .progress-card h3 { font-family: 'Fraunces', serif; font-size: 16px; margin-bottom: 16px; }
+  .progress-row { margin-bottom: 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .progress-label span:last-child { color: var(--mint); font-weight: 600; }
+  .bar-bg { background: rgba(255,255,255,.1); border-radius: 20px; height: 8px; }
+  .bar-fill { height: 8px; border-radius: 20px; transition: width .3s; }
+
+  /* ── SIMULATORS ── */
+  .sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .sim-card {
+    background: white;
+    border: 1px solid #e0e7f5;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sim-card .sim-name { font-weight: 600; font-size: 14px; }
+  .sim-card .sim-desc { font-size: 12px; color: var(--gray); flex: 1; }
+  .sim-cost {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .free { background: #d8f5ed; color: #1a7a5e; }
+  .paid { background: #fef3d8; color: #7a5500; }
+  .freemium { background: #e8ecf5; color: var(--blue); }
+
+  /* ── SECTION DIVIDER ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px; }
+    .card { padding: 20px 16px; }
+    header { padding: 36px 20px 32px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-bar { display: none; }
+    .section { display: block !important; }
+    .show-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">College Board · PIENSE II</div>
+  <h1>Plan de Estudio<br><span>3 Semanas</span></h1>
+  <p>Preparación completa para el examen de ingreso a preparatoria con ejercicios de práctica</p>
+</header>
+
+<nav class="nav-bar">
+  <button class="nav-pill active" onclick="show('intro')">Inicio</button>
+  <button class="nav-pill" onclick="show('s1')">Semana 1</button>
+  <button class="nav-pill" onclick="show('s2')">Semana 2</button>
+  <button class="nav-pill" onclick="show('s3')">Semana 3</button>
+  <button class="nav-pill" onclick="show('sims')">Simuladores</button>
+</nav>
+
+<div class="container">
+
+  <!-- ══════════════ INTRO ══════════════ -->
+  <div id="intro" class="section active">
+
+    <div class="progress-card">
+      <h3>📊 ¿Qué evalúa el PIENSE II?</h3>
+      <div class="progress-row">
+        <div class="progress-label"><span>Habilidad Cognoscitiva</span><span>Razonamiento lógico</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:25%;background:var(--sky)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>Español</span><span>Comprensión y gramática</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:30%;background:var(--rose)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>Matemáticas</span><span>Aritmética, Álgebra, Geometría</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:30%;background:var(--mint)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>Inglés</span><span>Reading & vocabulary</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:15%;background:var(--gold)"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#e8ecf5">📋</span>Datos clave del examen</div>
+      <ul class="checklist">
+        <li><input type="checkbox"><label>Duración total: <strong>2 horas 35 minutos</strong></label></li>
+        <li><input type="checkbox"><label>4 secciones: Habilidad Cognoscitiva, Español, Matemáticas, Inglés</label></li>
+        <li><input type="checkbox"><label>Todas las preguntas son <strong>opción múltiple</strong> (A, B, C, D)</label></li>
+        <li><input type="checkbox"><label><strong>Sin calculadora</strong> — practica todo a mano</label></li>
+        <li><input type="checkbox"><label>Cada sección tiene su propio límite de tiempo</label></li>
+        <li><input type="checkbox"><label>Instituciones que lo usan: UDG, Prepa Tec, UDEM, CETYS, CONALEP, CBTiS</label></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#d8f5ed">🗓️</span>Estructura del plan</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px">
+        <div style="background:var(--light);border-radius:10px;padding:16px;">
+          <div style="font-weight:700;color:var(--blue);font-size:15px">Semana 1</div>
+          <div style="font-size:13px;color:var(--gray);margin-top:4px">Habilidad Cognoscitiva + Matemáticas (aritmética y álgebra)</div>
+        </div>
+        <div style="background:#fef0f3;border-radius:10px;padding:16px;">
+          <div style="font-weight:700;color:var(--rose);font-size:15px">Semana 2</div>
+          <div style="font-size:13px;color:var(--gray);margin-top:4px">Español (lectura y gramática) + Matemáticas (geometría y estadística)</div>
+        </div>
+        <div style="background:#d8f5ed;border-radius:10px;padding:16px;">
+          <div style="font-weight:700;color:#1a7a5e;font-size:15px">Semana 3</div>
+          <div style="font-size:13px;color:var(--gray);margin-top:4px">Inglés + Repaso integral + Simulacros completos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>Consejo para padres:</strong> Sesiones de 45–60 min diarios son más efectivas que estudiar horas de corrido. Que tu hija resuelva los ejercicios en papel, con lápiz — la escritura a mano ayuda a memorizar mejor.</div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ SEMANA 1 ══════════════ -->
+  <div id="s1" class="section">
+    <div class="week-header w1">
+      <div class="week-badge">1</div>
+      <div>
+        <h2>Semana 1 — Habilidad Cognoscitiva + Matemáticas</h2>
+        <p>Razonamiento lógico · Aritmética · Álgebra básica</p>
+      </div>
+    </div>
+
+    <!-- DÍAS 1-2 -->
+    <div class="card">
+      <span class="badge-days blue-badge">Días 1 – 2</span>
+      <div class="card-title"><span class="icon" style="background:#dce8fb">🔢</span>Transformaciones Lógicas y Secuencias</div>
+
+      <div class="section-label">¿Qué son?</div>
+      <div class="explain-box">
+        Te dan pistas para ordenar letras o números. Ejemplo: <em>"A va antes que B, C va después de B"</em>.<br>
+        <strong>Truco:</strong> Dibuja una línea recta y coloca cada elemento según las pistas, de izquierda a derecha.
+      </div>
+
+      <div class="section-label">Ejercicio 1 — Transformación lógica</div>
+      <div class="exercise">
+        <div class="question">T está al lado de R. R está antes que P. P está antes que S. ¿Cuál es el orden correcto?</div>
+        <div class="options" id="q1">
+          <button class="option" onclick="answer('q1','A','A')"><span class="letter">A</span> T, R, P, S</button>
+          <button class="option" onclick="answer('q1','B','A')"><span class="letter">B</span> R, P, S, T</button>
+          <button class="option" onclick="answer('q1','C','A')"><span class="letter">C</span> T, R, S, P</button>
+          <button class="option" onclick="answer('q1','D','A')"><span class="letter">D</span> P, S, R, T</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r1')">Ver explicación</button>
+        <div id="r1" class="answer-reveal"><strong>✅ Respuesta: A — T, R, P, S</strong><br>T está al lado de R → T,R juntos. R antes que P → T,R,P. P antes que S → T,R,P,S.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 2 — Transformación lógica</div>
+      <div class="exercise">
+        <div class="question">8 va después de 4 y entre 9 y 11. 4 va entre 9 y 8. ¿Cuál es el orden?</div>
+        <div class="options" id="q2">
+          <button class="option" onclick="answer('q2','A','B')"><span class="letter">A</span> 9, 4, 11, 8</button>
+          <button class="option" onclick="answer('q2','B','B')"><span class="letter">B</span> 9, 4, 8, 11</button>
+          <button class="option" onclick="answer('q2','C','B')"><span class="letter">C</span> 4, 9, 8, 11</button>
+          <button class="option" onclick="answer('q2','D','B')"><span class="letter">D</span> 4, 8, 11, 9</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r2')">Ver explicación</button>
+        <div id="r2" class="answer-reveal"><strong>✅ Respuesta: B — 9, 4, 8, 11</strong><br>4 está entre 9 y 8 → 9,4,8. 8 va entre 9 y 11 → confirma 9,4,8,11. 8 va después de 4 ✓</div>
+      </div>
+
+      <div class="section-label">Ejercicio 3 — Secuencia numérica</div>
+      <div class="exercise">
+        <div class="question">¿Qué número sigue en la serie? &nbsp; 3, 7, 11, 15, ___</div>
+        <div class="options" id="q3">
+          <button class="option" onclick="answer('q3','A','C')"><span class="letter">A</span> 17</button>
+          <button class="option" onclick="answer('q3','B','C')"><span class="letter">B</span> 20</button>
+          <button class="option" onclick="answer('q3','C','C')"><span class="letter">C</span> 19</button>
+          <button class="option" onclick="answer('q3','D','C')"><span class="letter">D</span> 18</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r3')">Ver explicación</button>
+        <div id="r3" class="answer-reveal"><strong>✅ Respuesta: C — 19</strong><br>El patrón suma +4 cada vez: 3+4=7, 7+4=11, 11+4=15, 15+4=<strong>19</strong>.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 4 — Secuencia con letras</div>
+      <div class="exercise">
+        <div class="question">¿Qué sigue en la serie? &nbsp; A, C, E, G, ___</div>
+        <div class="options" id="q4">
+          <button class="option" onclick="answer('q4','A','C')"><span class="letter">A</span> H</button>
+          <button class="option" onclick="answer('q4','B','C')"><span class="letter">B</span> J</button>
+          <button class="option" onclick="answer('q4','C','C')"><span class="letter">C</span> I</button>
+          <button class="option" onclick="answer('q4','D','C')"><span class="letter">D</span> K</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r4')">Ver explicación</button>
+        <div id="r4" class="answer-reveal"><strong>✅ Respuesta: C — I</strong><br>Se saltan letras: A(skip B)C(skip D)E(skip F)G(skip H)<strong>I</strong>. El patrón avanza de 2 en 2 en el abecedario.</div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">📝</span>
+        <div><strong>Práctica del día:</strong> Resolver 10 secuencias numéricas y 5 transformaciones lógicas en papel antes de revisar las respuestas.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 3-4 -->
+    <div class="card">
+      <span class="badge-days blue-badge">Días 3 – 4</span>
+      <div class="card-title"><span class="icon" style="background:#dce8fb">🔗</span>Analogías y Matrices</div>
+
+      <div class="explain-box">
+        <strong>Fórmula:</strong> A es a B <em>como</em> C es a ___<br><br>
+        <strong>Tipos de relación más comunes:</strong><br>
+        • Objeto → función (llave : abrir)<br>
+        • Todo → parte (árbol : hoja)<br>
+        • Causa → efecto (lluvia : charco)<br>
+        • Sinónimos / Antónimos<br>
+        • Categoría → ejemplo (fruta : manzana)<br><br>
+        <strong>Truco:</strong> Forma una oración con los primeros dos términos y luego aplícala al tercero.
+      </div>
+
+      <div class="section-label">Ejercicio 5 — Analogía</div>
+      <div class="exercise">
+        <div class="question">Elefante es a pesado como pluma es a:</div>
+        <div class="options" id="q5">
+          <button class="option" onclick="answer('q5','A','C')"><span class="letter">A</span> firme</button>
+          <button class="option" onclick="answer('q5','B','C')"><span class="letter">B</span> aérea</button>
+          <button class="option" onclick="answer('q5','C','C')"><span class="letter">C</span> liviana</button>
+          <button class="option" onclick="answer('q5','D','C')"><span class="letter">D</span> volátil</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r5')">Ver explicación</button>
+        <div id="r5" class="answer-reveal"><strong>✅ Respuesta: C — liviana</strong><br>Relación de sinónimos: elefante = pesado, pluma = liviana. "Aérea" no es sinónimo directo de pluma.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 6 — Analogía</div>
+      <div class="exercise">
+        <div class="question">Joyero es a anillo como coreógrafo es a:</div>
+        <div class="options" id="q6">
+          <button class="option" onclick="answer('q6','A','B')"><span class="letter">A</span> canción</button>
+          <button class="option" onclick="answer('q6','B','B')"><span class="letter">B</span> danza</button>
+          <button class="option" onclick="answer('q6','C','B')"><span class="letter">C</span> coro</button>
+          <button class="option" onclick="answer('q6','D','B')"><span class="letter">D</span> partitura</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r6')">Ver explicación</button>
+        <div id="r6" class="answer-reveal"><strong>✅ Respuesta: B — danza</strong><br>Relación creador → obra: el joyero crea anillos, el coreógrafo crea danzas/coreografías.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 7 — Analogía</div>
+      <div class="exercise">
+        <div class="question">Cansancio es a vitalidad como interés es a:</div>
+        <div class="options" id="q7">
+          <button class="option" onclick="answer('q7','A','C')"><span class="letter">A</span> afinidad</button>
+          <button class="option" onclick="answer('q7','B','C')"><span class="letter">B</span> intriga</button>
+          <button class="option" onclick="answer('q7','C','C')"><span class="letter">C</span> apatía</button>
+          <button class="option" onclick="answer('q7','D','C')"><span class="letter">D</span> fortuna</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r7')">Ver explicación</button>
+        <div id="r7" class="answer-reveal"><strong>✅ Respuesta: C — apatía</strong><br>Relación de antónimos: cansancio ↔ vitalidad, interés ↔ apatía (indiferencia, falta de interés).</div>
+      </div>
+
+      <div class="section-label">Ejercicio 8 — Analogía</div>
+      <div class="exercise">
+        <div class="question">Uva es a vino como trigo es a:</div>
+        <div class="options" id="q8">
+          <button class="option" onclick="answer('q8','A','C')"><span class="letter">A</span> cosecha</button>
+          <button class="option" onclick="answer('q8','B','C')"><span class="letter">B</span> cereal</button>
+          <button class="option" onclick="answer('q8','C','C')"><span class="letter">C</span> pan</button>
+          <button class="option" onclick="answer('q8','D','C')"><span class="letter">D</span> harina</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r8')">Ver explicación</button>
+        <div id="r8" class="answer-reveal"><strong>✅ Respuesta: C — pan</strong><br>Relación materia prima → producto final: de la uva se hace vino, del trigo se hace pan.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 5-7 -->
+    <div class="card">
+      <span class="badge-days blue-badge">Días 5 – 7</span>
+      <div class="card-title"><span class="icon" style="background:#dce8fb">➗</span>Matemáticas — Aritmética y Álgebra</div>
+
+      <div class="section-label">Porcentajes</div>
+      <div class="explain-box">
+        <strong>Fórmula:</strong> % = (Parte ÷ Total) × 100<br>
+        <strong>Para encontrar la parte:</strong> Parte = (% × Total) ÷ 100
+      </div>
+
+      <div class="section-label">Ejercicio 9 — Porcentaje</div>
+      <div class="exercise">
+        <div class="question">En una clase de 40 alumnos, 10 reprobaron. ¿Qué porcentaje reprobó?</div>
+        <div class="options" id="q9">
+          <button class="option" onclick="answer('q9','A','B')"><span class="letter">A</span> 20%</button>
+          <button class="option" onclick="answer('q9','B','B')"><span class="letter">B</span> 25%</button>
+          <button class="option" onclick="answer('q9','C','B')"><span class="letter">C</span> 30%</button>
+          <button class="option" onclick="answer('q9','D','B')"><span class="letter">D</span> 15%</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r9')">Ver explicación</button>
+        <div id="r9" class="answer-reveal"><strong>✅ Respuesta: B — 25%</strong><br>10 ÷ 40 = 0.25 → 0.25 × 100 = <strong>25%</strong></div>
+      </div>
+
+      <div class="section-label">Ejercicio 10 — Porcentaje inverso</div>
+      <div class="exercise">
+        <div class="question">Una tienda tiene 200 productos. El 15% está en oferta. ¿Cuántos productos están en oferta?</div>
+        <div class="options" id="q10">
+          <button class="option" onclick="answer('q10','A','C')"><span class="letter">A</span> 25</button>
+          <button class="option" onclick="answer('q10','B','C')"><span class="letter">B</span> 20</button>
+          <button class="option" onclick="answer('q10','C','C')"><span class="letter">C</span> 30</button>
+          <button class="option" onclick="answer('q10','D','C')"><span class="letter">D</span> 35</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r10')">Ver explicación</button>
+        <div id="r10" class="answer-reveal"><strong>✅ Respuesta: C — 30</strong><br>(15 × 200) ÷ 100 = 3000 ÷ 100 = <strong>30 productos</strong></div>
+      </div>
+
+      <div class="section-label">Ecuaciones de primer grado</div>
+      <div class="explain-box">
+        <strong>Regla de oro:</strong> Lo que hagas de un lado, hazlo del otro. Siempre despeja la x.<br>
+        Ejemplo: 2x + 3 = 11 → 2x = 11–3 = 8 → x = 8÷2 = 4
+      </div>
+
+      <div class="section-label">Ejercicio 11 — Ecuación</div>
+      <div class="exercise">
+        <div class="question">Resuelve: 3x + 5 = 20</div>
+        <div class="options" id="q11">
+          <button class="option" onclick="answer('q11','A','B')"><span class="letter">A</span> x = 3</button>
+          <button class="option" onclick="answer('q11','B','B')"><span class="letter">B</span> x = 5</button>
+          <button class="option" onclick="answer('q11','C','B')"><span class="letter">C</span> x = 7</button>
+          <button class="option" onclick="answer('q11','D','B')"><span class="letter">D</span> x = 4</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r11')">Ver explicación</button>
+        <div id="r11" class="answer-reveal"><strong>✅ Respuesta: B — x = 5</strong><br>3x = 20 – 5 = 15 → x = 15 ÷ 3 = <strong>5</strong>. Verifica: 3(5)+5 = 20 ✓</div>
+      </div>
+
+      <div class="section-label">Ejercicio 12 — Ecuación</div>
+      <div class="exercise">
+        <div class="question">Resuelve: 4x – 8 = 16</div>
+        <div class="options" id="q12">
+          <button class="option" onclick="answer('q12','A','C')"><span class="letter">A</span> x = 4</button>
+          <button class="option" onclick="answer('q12','B','C')"><span class="letter">B</span> x = 3</button>
+          <button class="option" onclick="answer('q12','C','C')"><span class="letter">C</span> x = 6</button>
+          <button class="option" onclick="answer('q12','D','C')"><span class="letter">D</span> x = 8</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r12')">Ver explicación</button>
+        <div id="r12" class="answer-reveal"><strong>✅ Respuesta: C — x = 6</strong><br>4x = 16 + 8 = 24 → x = 24 ÷ 4 = <strong>6</strong>. Verifica: 4(6)–8 = 16 ✓</div>
+      </div>
+
+      <div class="section-label">Ejercicio 13 — Fracciones</div>
+      <div class="exercise">
+        <div class="question">¿Cuánto es 2/3 + 1/4?</div>
+        <div class="options" id="q13">
+          <button class="option" onclick="answer('q13','A','C')"><span class="letter">A</span> 3/7</button>
+          <button class="option" onclick="answer('q13','B','C')"><span class="letter">B</span> 3/12</button>
+          <button class="option" onclick="answer('q13','C','C')"><span class="letter">C</span> 11/12</button>
+          <button class="option" onclick="answer('q13','D','C')"><span class="letter">D</span> 7/12</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r13')">Ver explicación</button>
+        <div id="r13" class="answer-reveal"><strong>✅ Respuesta: C — 11/12</strong><br>Mínimo común denominador = 12.<br>2/3 = 8/12 · 1/4 = 3/12 → 8/12 + 3/12 = <strong>11/12</strong></div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">📝</span>
+        <div><strong>Práctica del día:</strong> Resolver 10 ecuaciones y 8 problemas de porcentajes en papel. Revisar cada operación paso a paso.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ SEMANA 2 ══════════════ -->
+  <div id="s2" class="section">
+    <div class="week-header w2">
+      <div class="week-badge">2</div>
+      <div>
+        <h2>Semana 2 — Español + Geometría y Estadística</h2>
+        <p>Comprensión lectora · Gramática · Figuras · Promedios</p>
+      </div>
+    </div>
+
+    <!-- DÍAS 8-10 -->
+    <div class="card">
+      <span class="badge-days rose-badge">Días 8 – 10</span>
+      <div class="card-title"><span class="icon" style="background:#fde8ee">📖</span>Español — Comprensión Lectora</div>
+
+      <div class="explain-box">
+        <strong>Estrategia para textos:</strong><br>
+        1. Lee primero las preguntas para saber qué buscar.<br>
+        2. Lee el texto con atención a ideas principales.<br>
+        3. Para cada pregunta, regresa al texto y localiza la respuesta.<br>
+        4. Elimina las opciones claramente incorrectas.
+      </div>
+
+      <div class="section-label">Ejercicio 14 — Comprensión lectora</div>
+      <div class="exercise">
+        <div class="question" style="background:#f8f9fc;padding:12px;border-radius:8px;margin-bottom:12px;font-style:italic;font-size:13px">
+          "El agua es el recurso más valioso del planeta. Sin embargo, su distribución es desigual: mientras en algunos países escasea, en otros se desperdicia sin consecuencias."
+        </div>
+        <div class="question">¿Cuál es la idea principal del párrafo?</div>
+        <div class="options" id="q14">
+          <button class="option" onclick="answer('q14','A','B')"><span class="letter">A</span> El agua es cara en algunos países</button>
+          <button class="option" onclick="answer('q14','B','B')"><span class="letter">B</span> La distribución del agua en el mundo es inequitativa</button>
+          <button class="option" onclick="answer('q14','C','B')"><span class="letter">C</span> El agua se desperdicia en todo el mundo</button>
+          <button class="option" onclick="answer('q14','D','B')"><span class="letter">D</span> El agua es más importante que el petróleo</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r14')">Ver explicación</button>
+        <div id="r14" class="answer-reveal"><strong>✅ Respuesta: B</strong><br>Todo el párrafo contrasta países con escasez vs. países con desperdicio — el tema central es la <strong>distribución desigual</strong>.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 15 — Vocabulario en contexto</div>
+      <div class="exercise">
+        <div class="question">Lee la oración: <em>"El orador habló con gran elocuencia ante el público."</em><br><br>¿Qué significa <strong>elocuencia</strong>?</div>
+        <div class="options" id="q15">
+          <button class="option" onclick="answer('q15','A','B')"><span class="letter">A</span> nerviosismo</button>
+          <button class="option" onclick="answer('q15','B','B')"><span class="letter">B</span> fluidez y habilidad para expresarse</button>
+          <button class="option" onclick="answer('q15','C','B')"><span class="letter">C</span> timidez al hablar</button>
+          <button class="option" onclick="answer('q15','D','B')"><span class="letter">D</span> preparación académica</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r15')">Ver explicación</button>
+        <div id="r15" class="answer-reveal"><strong>✅ Respuesta: B</strong><br>La palabra "orador" (persona que habla en público) + "habló con gran..." indica una cualidad positiva al hablar. Elocuencia = hablar con fluidez y claridad.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 16 — Inferencia</div>
+      <div class="exercise">
+        <div class="question" style="background:#f8f9fc;padding:12px;border-radius:8px;margin-bottom:12px;font-style:italic;font-size:13px">
+          "Aunque estudió toda la noche, Carla llegó al examen con los ojos rojos y bostezando. Aun así, revisó cada pregunta con calma."
+        </div>
+        <div class="question">¿Qué se puede inferir sobre Carla?</div>
+        <div class="options" id="q16">
+          <button class="option" onclick="answer('q16','A','D')"><span class="letter">A</span> Le daba igual el resultado del examen</button>
+          <button class="option" onclick="answer('q16','B','D')"><span class="letter">B</span> Estaba enferma y por eso no durmió</button>
+          <button class="option" onclick="answer('q16','C','D')"><span class="letter">C</span> Llegó tarde al examen</button>
+          <button class="option" onclick="answer('q16','D','D')"><span class="letter">D</span> A pesar del cansancio, se esforzó en responder bien</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r16')">Ver explicación</button>
+        <div id="r16" class="answer-reveal"><strong>✅ Respuesta: D</strong><br>"Revisó cada pregunta con calma" muestra que, pese al cansancio visible, mantuvo el esfuerzo y la concentración.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 11-12 -->
+    <div class="card">
+      <span class="badge-days rose-badge">Días 11 – 12</span>
+      <div class="card-title"><span class="icon" style="background:#fde8ee">✏️</span>Español — Gramática y Redacción</div>
+
+      <div class="section-label">Concordancia sujeto-verbo</div>
+      <div class="explain-box">
+        El sujeto y el verbo deben coincidir en número (singular/plural) y persona. Si el sujeto es plural, el verbo también debe serlo.
+      </div>
+
+      <div class="section-label">Ejercicio 17 — Concordancia</div>
+      <div class="exercise">
+        <div class="question">¿Cuál oración está correctamente escrita?</div>
+        <div class="options" id="q17">
+          <button class="option" onclick="answer('q17','A','B')"><span class="letter">A</span> Los niños jugaba en el parque.</button>
+          <button class="option" onclick="answer('q17','B','B')"><span class="letter">B</span> Los niños jugaban en el parque.</button>
+          <button class="option" onclick="answer('q17','C','B')"><span class="letter">C</span> Los niño jugaban en el parque.</button>
+          <button class="option" onclick="answer('q17','D','B')"><span class="letter">D</span> Los niños jugabas en el parque.</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r17')">Ver explicación</button>
+        <div id="r17" class="answer-reveal"><strong>✅ Respuesta: B</strong><br>Sujeto plural "Los niños" → verbo plural "jugaban". Las demás tienen errores de concordancia.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 18 — Conector lógico</div>
+      <div class="exercise">
+        <div class="question">¿Qué conector completa correctamente la oración?<br><em>"Estudió mucho _____ no aprobó el examen."</em></div>
+        <div class="options" id="q18">
+          <button class="option" onclick="answer('q18','A','C')"><span class="letter">A</span> por lo tanto</button>
+          <button class="option" onclick="answer('q18','B','C')"><span class="letter">B</span> además</button>
+          <button class="option" onclick="answer('q18','C','C')"><span class="letter">C</span> sin embargo</button>
+          <button class="option" onclick="answer('q18','D','C')"><span class="letter">D</span> porque</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r18')">Ver explicación</button>
+        <div id="r18" class="answer-reveal"><strong>✅ Respuesta: C — sin embargo</strong><br>Hay contraste entre estudiar mucho y no aprobar. "Sin embargo" introduce una idea contraria a la esperada.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 19 — Uso de mayúsculas</div>
+      <div class="exercise">
+        <div class="question">¿Cuál oración usa correctamente las mayúsculas?</div>
+        <div class="options" id="q19">
+          <button class="option" onclick="answer('q19','A','C')"><span class="letter">A</span> el presidente visitó México el Lunes.</button>
+          <button class="option" onclick="answer('q19','B','C')"><span class="letter">B</span> El Presidente visitó México el lunes.</button>
+          <button class="option" onclick="answer('q19','C','C')"><span class="letter">C</span> El presidente visitó México el lunes.</button>
+          <button class="option" onclick="answer('q19','D','C')"><span class="letter">D</span> el presidente visitó méxico el lunes.</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r19')">Ver explicación</button>
+        <div id="r19" class="answer-reveal"><strong>✅ Respuesta: C</strong><br>Mayúscula solo al inicio de oración y en nombres propios (México). Los días de la semana y cargos comunes van en minúscula.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 13-14 -->
+    <div class="card">
+      <span class="badge-days rose-badge">Días 13 – 14</span>
+      <div class="card-title"><span class="icon" style="background:#fde8ee">📐</span>Matemáticas — Geometría y Estadística</div>
+
+      <div class="section-label">Fórmulas de geometría (memorizar)</div>
+      <table class="formula-table">
+        <tr><th>Figura</th><th>Área</th><th>Perímetro</th></tr>
+        <tr><td>Cuadrado</td><td>lado²</td><td>4 × lado</td></tr>
+        <tr><td>Rectángulo</td><td>base × altura</td><td>2(base + altura)</td></tr>
+        <tr><td>Triángulo</td><td>(base × altura) ÷ 2</td><td>suma de 3 lados</td></tr>
+        <tr><td>Círculo</td><td>π × r²</td><td>2 × π × r</td></tr>
+      </table>
+
+      <div class="section-label">Ejercicio 20 — Área de rectángulo</div>
+      <div class="exercise">
+        <div class="question">Un rectángulo tiene base de 8 cm y altura de 5 cm. ¿Cuál es su área?</div>
+        <div class="options" id="q20">
+          <button class="option" onclick="answer('q20','A','B')"><span class="letter">A</span> 26 cm²</button>
+          <button class="option" onclick="answer('q20','B','B')"><span class="letter">B</span> 40 cm²</button>
+          <button class="option" onclick="answer('q20','C','B')"><span class="letter">C</span> 13 cm²</button>
+          <button class="option" onclick="answer('q20','D','B')"><span class="letter">D</span> 80 cm²</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r20')">Ver explicación</button>
+        <div id="r20" class="answer-reveal"><strong>✅ Respuesta: B — 40 cm²</strong><br>Área = base × altura = 8 × 5 = <strong>40 cm²</strong></div>
+      </div>
+
+      <div class="section-label">Ejercicio 21 — Perímetro</div>
+      <div class="exercise">
+        <div class="question">Un cuadrado tiene lado de 7 cm. ¿Cuál es su perímetro?</div>
+        <div class="options" id="q21">
+          <button class="option" onclick="answer('q21','A','C')"><span class="letter">A</span> 14 cm</button>
+          <button class="option" onclick="answer('q21','B','C')"><span class="letter">B</span> 49 cm</button>
+          <button class="option" onclick="answer('q21','C','C')"><span class="letter">C</span> 28 cm</button>
+          <button class="option" onclick="answer('q21','D','C')"><span class="letter">D</span> 21 cm</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r21')">Ver explicación</button>
+        <div id="r21" class="answer-reveal"><strong>✅ Respuesta: C — 28 cm</strong><br>Perímetro = 4 × lado = 4 × 7 = <strong>28 cm</strong>. (Nota: 49 sería el área)</div>
+      </div>
+
+      <div class="section-label">Estadística básica (Media, Moda, Mediana)</div>
+      <div class="explain-box">
+        <strong>Media (promedio):</strong> Suma todos ÷ cantidad de datos<br>
+        <strong>Moda:</strong> El dato que más se repite<br>
+        <strong>Mediana:</strong> El dato del centro cuando están ordenados de menor a mayor
+      </div>
+
+      <div class="section-label">Ejercicio 22 — Media</div>
+      <div class="exercise">
+        <div class="question">Calificaciones: 6, 8, 7, 9, 10. ¿Cuál es el promedio (media)?</div>
+        <div class="options" id="q22">
+          <button class="option" onclick="answer('q22','A','C')"><span class="letter">A</span> 7</button>
+          <button class="option" onclick="answer('q22','B','C')"><span class="letter">B</span> 9</button>
+          <button class="option" onclick="answer('q22','C','C')"><span class="letter">C</span> 8</button>
+          <button class="option" onclick="answer('q22','D','C')"><span class="letter">D</span> 7.5</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r22')">Ver explicación</button>
+        <div id="r22" class="answer-reveal"><strong>✅ Respuesta: C — 8</strong><br>Suma: 6+8+7+9+10 = 40. Media = 40 ÷ 5 = <strong>8</strong></div>
+      </div>
+
+      <div class="section-label">Ejercicio 23 — Moda y Mediana</div>
+      <div class="exercise">
+        <div class="question">Datos: 5, 3, 8, 3, 9, 3, 7. ¿Cuál es la moda?</div>
+        <div class="options" id="q23">
+          <button class="option" onclick="answer('q23','A','B')"><span class="letter">A</span> 5</button>
+          <button class="option" onclick="answer('q23','B','B')"><span class="letter">B</span> 3</button>
+          <button class="option" onclick="answer('q23','C','B')"><span class="letter">C</span> 7</button>
+          <button class="option" onclick="answer('q23','D','B')"><span class="letter">D</span> 8</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r23')">Ver explicación</button>
+        <div id="r23" class="answer-reveal"><strong>✅ Respuesta: B — 3</strong><br>El número 3 aparece 3 veces (más que cualquier otro). Moda = el valor que más se repite.</div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-icon">📝</span>
+        <div><strong>Práctica del día:</strong> Resolver 8 problemas de geometría y 6 de estadística en papel. Escribir cada fórmula antes de usarla.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ SEMANA 3 ══════════════ -->
+  <div id="s3" class="section">
+    <div class="week-header w3">
+      <div class="week-badge">3</div>
+      <div>
+        <h2>Semana 3 — Inglés + Repaso + Simulacros</h2>
+        <p>Reading · Vocabulary · Gramática · Examen final</p>
+      </div>
+    </div>
+
+    <!-- DÍAS 15-16 -->
+    <div class="card">
+      <span class="badge-days mint-badge">Días 15 – 16</span>
+      <div class="card-title"><span class="icon" style="background:#d8f5ed">🇬🇧</span>Inglés — Reading & Vocabulary</div>
+
+      <div class="explain-box">
+        <strong>Estrategia para inglés:</strong><br>
+        1. Si no conoces una palabra, busca pistas en el contexto.<br>
+        2. Identifica la categoría gramatical que se pide (adjetivo, verbo, sustantivo...).<br>
+        3. En textos, localiza la oración exacta que responde la pregunta.
+      </div>
+
+      <div class="section-label">Ejercicio 24 — Categoría gramatical</div>
+      <div class="exercise">
+        <div class="question">Choose the correct word:<br><em>"The student was very _____ about the exam results."</em></div>
+        <div class="options" id="q24">
+          <button class="option" onclick="answer('q24','A','B')"><span class="letter">A</span> nervously</button>
+          <button class="option" onclick="answer('q24','B','B')"><span class="letter">B</span> nervous</button>
+          <button class="option" onclick="answer('q24','C','B')"><span class="letter">C</span> nerve</button>
+          <button class="option" onclick="answer('q24','D','B')"><span class="letter">D</span> nerved</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r24')">Ver explicación</button>
+        <div id="r24" class="answer-reveal"><strong>✅ Answer: B — nervous</strong><br>Después de "was very" se necesita un <strong>adjetivo</strong>. "Nervously" es adverbio, "nerve" es sustantivo.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 25 — Comprensión lectora</div>
+      <div class="exercise">
+        <div class="question" style="background:#f8f9fc;padding:12px;border-radius:8px;margin-bottom:12px;font-style:italic;font-size:13px">
+          "Dogs are loyal animals. They protect their owners and show affection every day. Many families consider them their best friends."
+        </div>
+        <div class="question">According to the text, dogs:</div>
+        <div class="options" id="q25">
+          <button class="option" onclick="answer('q25','A','C')"><span class="letter">A</span> are dangerous animals</button>
+          <button class="option" onclick="answer('q25','B','C')"><span class="letter">B</span> are independent animals</button>
+          <button class="option" onclick="answer('q25','C','C')"><span class="letter">C</span> are faithful to their owners</button>
+          <button class="option" onclick="answer('q25','D','C')"><span class="letter">D</span> dislike living with families</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r25')">Ver explicación</button>
+        <div id="r25" class="answer-reveal"><strong>✅ Answer: C — faithful to their owners</strong><br>"Loyal" = fiel. "They protect their owners" y "show affection" confirman que son fieles/leales.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 26 — Verbo correcto</div>
+      <div class="exercise">
+        <div class="question">Choose the correct form:<br><em>"She _____ to school every day last year."</em></div>
+        <div class="options" id="q26">
+          <button class="option" onclick="answer('q26','A','C')"><span class="letter">A</span> walks</button>
+          <button class="option" onclick="answer('q26','B','C')"><span class="letter">B</span> is walking</button>
+          <button class="option" onclick="answer('q26','C','C')"><span class="letter">C</span> walked</button>
+          <button class="option" onclick="answer('q26','D','C')"><span class="letter">D</span> will walk</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r26')">Ver explicación</button>
+        <div id="r26" class="answer-reveal"><strong>✅ Answer: C — walked</strong><br>"Last year" indica pasado → se usa <strong>Simple Past</strong>. "Walk" en pasado = "walked".</div>
+      </div>
+
+      <div class="section-label">Ejercicio 27 — Vocabulario en contexto</div>
+      <div class="exercise">
+        <div class="question">What does <strong>"ancient"</strong> mean in this sentence?<br><em>"The museum displayed ancient artifacts from 3,000 years ago."</em></div>
+        <div class="options" id="q27">
+          <button class="option" onclick="answer('q27','A','C')"><span class="letter">A</span> modern</button>
+          <button class="option" onclick="answer('q27','B','C')"><span class="letter">B</span> broken</button>
+          <button class="option" onclick="answer('q27','C','C')"><span class="letter">C</span> very old</button>
+          <button class="option" onclick="answer('q27','D','C')"><span class="letter">D</span> expensive</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r27')">Ver explicación</button>
+        <div id="r27" class="answer-reveal"><strong>✅ Answer: C — very old</strong><br>"3,000 years ago" es la pista contextual. Ancient = muy antiguo, de hace miles de años.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 17-18 -->
+    <div class="card">
+      <span class="badge-days mint-badge">Días 17 – 18</span>
+      <div class="card-title"><span class="icon" style="background:#d8f5ed">🔄</span>Repaso Integral — Preguntas Mixtas</div>
+
+      <div class="tip-box">
+        <span class="tip-icon">🎯</span>
+        <div>Estos ejercicios mezclan todas las áreas, igual que el examen real. Resuelve sin ayuda y luego revisa.</div>
+      </div>
+
+      <div class="section-label">Ejercicio 28 — Habilidad cognoscitiva (repaso)</div>
+      <div class="exercise">
+        <div class="question">¿Qué sigue en la serie? &nbsp; 2, 6, 18, 54, ___</div>
+        <div class="options" id="q28">
+          <button class="option" onclick="answer('q28','A','C')"><span class="letter">A</span> 108</button>
+          <button class="option" onclick="answer('q28','B','C')"><span class="letter">B</span> 100</button>
+          <button class="option" onclick="answer('q28','C','C')"><span class="letter">C</span> 162</button>
+          <button class="option" onclick="answer('q28','D','C')"><span class="letter">D</span> 150</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r28')">Ver explicación</button>
+        <div id="r28" class="answer-reveal"><strong>✅ Respuesta: C — 162</strong><br>El patrón multiplica por 3: 2×3=6, 6×3=18, 18×3=54, 54×3=<strong>162</strong></div>
+      </div>
+
+      <div class="section-label">Ejercicio 29 — Matemáticas (repaso)</div>
+      <div class="exercise">
+        <div class="question">Un triángulo tiene base de 10 cm y altura de 6 cm. ¿Cuál es su área?</div>
+        <div class="options" id="q29">
+          <button class="option" onclick="answer('q29','A','C')"><span class="letter">A</span> 60 cm²</button>
+          <button class="option" onclick="answer('q29','B','C')"><span class="letter">B</span> 16 cm²</button>
+          <button class="option" onclick="answer('q29','C','C')"><span class="letter">C</span> 30 cm²</button>
+          <button class="option" onclick="answer('q29','D','C')"><span class="letter">D</span> 32 cm²</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r29')">Ver explicación</button>
+        <div id="r29" class="answer-reveal"><strong>✅ Respuesta: C — 30 cm²</strong><br>Área triángulo = (base × altura) ÷ 2 = (10 × 6) ÷ 2 = 60 ÷ 2 = <strong>30 cm²</strong></div>
+      </div>
+
+      <div class="section-label">Ejercicio 30 — Español (repaso)</div>
+      <div class="exercise">
+        <div class="question" style="background:#f8f9fc;padding:12px;border-radius:8px;margin-bottom:12px;font-style:italic;font-size:13px">
+          "La tecnología avanza a gran velocidad. Cada año surgen nuevos dispositivos que cambian la forma en que las personas se comunican y trabajan."
+        </div>
+        <div class="question">¿Cuál es el propósito del autor al escribir este texto?</div>
+        <div class="options" id="q30">
+          <button class="option" onclick="answer('q30','A','B')"><span class="letter">A</span> Criticar el uso excesivo de tecnología</button>
+          <button class="option" onclick="answer('q30','B','B')"><span class="letter">B</span> Informar sobre el avance tecnológico y su impacto</button>
+          <button class="option" onclick="answer('q30','C','B')"><span class="letter">C</span> Convencer al lector de comprar dispositivos nuevos</button>
+          <button class="option" onclick="answer('q30','D','B')"><span class="letter">D</span> Comparar la tecnología del pasado con la actual</button>
+        </div>
+        <button class="show-btn" onclick="toggleReveal('r30')">Ver explicación</button>
+        <div id="r30" class="answer-reveal"><strong>✅ Respuesta: B</strong><br>El texto describe hechos objetivos sin crítica ni opinión. Es un texto <strong>informativo</strong> sobre la velocidad del avance tecnológico.</div>
+      </div>
+    </div>
+
+    <!-- DÍAS 19-21 -->
+    <div class="card">
+      <span class="badge-days mint-badge">Días 19 – 21</span>
+      <div class="card-title"><span class="icon" style="background:#d8f5ed">🏁</span>Simulacros y Día del Examen</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0">
+        <div style="background:#dce8fb;border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:24px">📝</div>
+          <div style="font-weight:700;color:var(--blue);margin-top:6px">Día 19</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px">Simulacro completo 1.5 hrs en condiciones reales</div>
+        </div>
+        <div style="background:#fde8ee;border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:24px">🔍</div>
+          <div style="font-weight:700;color:var(--rose);margin-top:6px">Día 20</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px">Revisar errores y reforzar áreas débiles</div>
+        </div>
+        <div style="background:#d8f5ed;border-radius:10px;padding:16px;text-align:center">
+          <div style="font-size:24px">✨</div>
+          <div style="font-weight:700;color:#1a7a5e;margin-top:6px">Día 21</div>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px">Descanso, repaso breve y preparación final</div>
+        </div>
+      </div>
+
+      <div class="section-label">Lista de preparación para el día del examen</div>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1" onchange="toggleCheck(this)"><label for="c1">Dormir al menos 8 horas la noche anterior</label></li>
+        <li><input type="checkbox" id="c2" onchange="toggleCheck(this)"><label for="c2">Desayunar bien antes de ir al examen</label></li>
+        <li><input type="checkbox" id="c3" onchange="toggleCheck(this)"><label for="c3">Llevar lápiz #2 y goma (el examen requiere lápiz)</label></li>
+        <li><input type="checkbox" id="c4" onchange="toggleCheck(this)"><label for="c4">Llevar identificación oficial o credencial escolar</label></li>
+        <li><input type="checkbox" id="c5" onchange="toggleCheck(this)"><label for="c5">Llegar 30 minutos antes de la hora de inicio</label></li>
+        <li><input type="checkbox" id="c6" onchange="toggleCheck(this)"><label for="c6">No estudiar contenido nuevo el día anterior</label></li>
+        <li><input type="checkbox" id="c7" onchange="toggleCheck(this)"><label for="c7">Si terminas una sección antes, revisar respuestas de esa misma sección</label></li>
+      </ul>
+
+      <div class="tip-box" style="margin-top:16px">
+        <span class="tip-icon">🌟</span>
+        <div><strong>Recuerda:</strong> Si no sabes una respuesta, elimina las opciones claramente incorrectas y elige entre las restantes. Nunca dejes respuestas en blanco.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════ SIMULADORES ══════════════ -->
+  <div id="sims" class="section">
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#d8f5ed">💻</span>Simuladores y Recursos de Práctica</div>
+
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="sim-name">WIZI Academy</div>
+          <div style="font-size:11px;color:var(--sky)">wizi.academy/simulador-piense-ii</div>
+          <div class="sim-desc">Mini-simulador gratuito con todos los temas del examen. Cada ejercicio incluye explicación escrita y en video. Identifica áreas de oportunidad con diagnóstico personalizado.</div>
+          <span class="sim-cost free">Gratis (mini) / Pago (completo)</span>
+        </div>
+        <div class="sim-card">
+          <div class="sim-name">E-clases Particulares</div>
+          <div style="font-size:11px;color:var(--sky)">eclasesparticulares.com</div>
+          <div class="sim-desc">Simulador completo con preguntas del 100% del temario, opción múltiple con explicación detallada de cada respuesta.</div>
+          <span class="sim-cost free">Gratuito</span>
+        </div>
+        <div class="sim-card">
+          <div class="sim-name">Guía Oficial College Board</div>
+          <div style="font-size:11px;color:var(--sky)">conalepjalisco.edu.mx/guia-estudio-pii.pdf</div>
+          <div class="sim-desc">Guía de estudio oficial con ejemplos y ejercicios de práctica de las 4 secciones. Incluye respuestas correctas al final.</div>
+          <span class="sim-cost free">Gratuito (PDF descargable)</span>
+        </div>
+        <div class="sim-card">
+          <div class="sim-name">Studocu — Prueba de Práctica</div>
+          <div style="font-size:11px;color:var(--sky)">studocu.com (buscar: PIENSE II práctica)</div>
+          <div class="sim-desc">Prueba de práctica oficial de College Board disponible para descarga gratuita, con la misma cantidad de ejercicios y rango de dificultad del examen real.</div>
+          <span class="sim-cost free">Gratuito</span>
+        </div>
+        <div class="sim-card">
+          <div class="sim-name">Quizlet PIENSE II</div>
+          <div style="font-size:11px;color:var(--sky)">quizlet.com (buscar: PIENSE II College Board)</div>
+          <div class="sim-desc">Flashcards de Habilidad Cognoscitiva: transformaciones lógicas, analogías, secuencias y matrices con ejemplos y explicaciones.</div>
+          <span class="sim-cost free">Gratuito</span>
+        </div>
+        <div class="sim-card">
+          <div class="sim-name">UNX</div>
+          <div style="font-size:11px;color:var(--sky)">unx.mx/piense-ii</div>
+          <div class="sim-desc">10 exámenes de simulación impresos con estructura oficial de College Board. Ideal para practicar en papel como en el examen real.</div>
+          <span class="sim-cost paid">De pago (envío nacional)</span>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-top:24px">
+        <span class="tip-icon">📌</span>
+        <div><strong>Recomendación de uso:</strong> Empieza con la guía oficial de College Board (gratis) la Semana 1. Usa WIZI para diagnóstico al inicio. Guarda los simulacros completos para la Semana 3.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon" style="background:#fef3d8">👩‍👧</span>Consejos para apoyar en casa</div>
+      <ul class="checklist">
+        <li><input type="checkbox" id="t1" onchange="toggleCheck(this)"><label for="t1"><strong>45–60 min diarios</strong> son más efectivos que estudiar horas de corrido</label></li>
+        <li><input type="checkbox" id="t2" onchange="toggleCheck(this)"><label for="t2">Resolver ejercicios en <strong>papel con lápiz</strong> — la escritura a mano ayuda a memorizar</label></li>
+        <li><input type="checkbox" id="t3" onchange="toggleCheck(this)"><label for="t3">Practicar <strong>sin calculadora</strong> desde el primer día</label></li>
+        <li><input type="checkbox" id="t4" onchange="toggleCheck(this)"><label for="t4">Hacer el simulacro del Día 19 con <strong>cronómetro y sin interrupciones</strong></label></li>
+        <li><input type="checkbox" id="t5" onchange="toggleCheck(this)"><label for="t5">Al revisar errores, entender <em>por qué</em> falló, no solo marcar la correcta</label></li>
+        <li><input type="checkbox" id="t6" onchange="toggleCheck(this)"><label for="t6">Enfocarse primero en el área más difícil cuando esté más fresca y concentrada</label></li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const pills = document.querySelectorAll('.nav-pill');
+  const map = {intro:0, s1:1, s2:2, s3:3, sims:4};
+  pills[map[id]].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function answer(qid, chosen, correct) {
+  const container = document.getElementById(qid);
+  if (container.dataset.answered) return;
+  container.dataset.answered = 'true';
+  const buttons = container.querySelectorAll('.option');
+  const letters = ['A','B','C','D'];
+  buttons.forEach((btn, i) => {
+    if (letters[i] === correct) btn.classList.add('correct');
+    else if (letters[i] === chosen) btn.classList.add('wrong');
+    btn.disabled = true;
+  });
+}
+
+function toggleReveal(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  const btn = el.previousElementSibling;
+  if (btn && btn.classList.contains('show-btn')) {
+    btn.textContent = el.classList.contains('show') ? 'Ocultar explicación' : 'Ver explicación';
+  }
+}
+
+function toggleCheck(cb) {
+  const li = cb.closest('li');
+  if (cb.checked) li.classList.add('checked');
+  else li.classList.remove('checked');
+}
+</script>
+</body>
+</html>
